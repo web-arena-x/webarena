@@ -100,11 +100,7 @@ class StringEvaluator(Evaluator):
         clean_pred = StringEvaluator.clean_answer(pred)
         # tokenize the answer if the ref is a single word
         # prevent false positive (e.g, 0)
-        if (
-            tokenize
-            and len(clean_ref) == 1
-            and len(word_tokenize(clean_ref)) == 1
-        ):
+        if tokenize and len(word_tokenize(clean_ref)) == 1:
             tok_pred = word_tokenize(clean_pred)
             return float(clean_ref in tok_pred)
         else:
@@ -145,7 +141,7 @@ class StringEvaluator(Evaluator):
                         score *= self.must_include(
                             ref=must_value,
                             pred=pred,
-                            tokenize=(len(value) == 1),
+                            tokenize=True,
                         )
                 case "fuzzy_match":
                     intent = configs["intent"]
